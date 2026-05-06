@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -64,6 +65,10 @@ public class User {
         this.birthDate = birthDate;
         this.active = active != null ? active : true;
     }
+
+    @OneToMany(mappedBy = "user")
+    private List<MedicalHistory> medicalHistories;
+
 
     // Getters and Setters
     public Long getId() {
