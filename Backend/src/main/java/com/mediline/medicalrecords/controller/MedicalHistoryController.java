@@ -29,7 +29,7 @@ public class MedicalHistoryController {
     }
 
     @GetMapping("/users/{userId}")
-    public MedicalHistoryDTO getByUser(@PathVariable Long userId) {
+    public List<MedicalHistoryDTO> getByUser(@PathVariable Long userId) {
         return service.findByUserId(userId);
     }
 

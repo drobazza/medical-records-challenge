@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -36,10 +37,13 @@ public class MedicalHistoryService {
                 .orElseThrow(() -> new RuntimeException("MedicalHistory not found"));
     }
 
-    public MedicalHistoryDTO findByUserId(Long userId) {
-        return repository.findByUserId(userId)
+    public List<MedicalHistoryDTO> findByUserId(Long userId) {
+        List<MedicalHistory> histories = repository.findByUserId(userId);
+
+
+        return histories.stream()
                 .map(MedicalHistoryMapper::toDTO)
-                .orElseThrow(() -> new RuntimeException("MedicalHistory not found for user"));
+                .collect(Collectors.toList());
     }
 
     public MedicalHistoryDTO create(MedicalHistoryDTO dto) {
